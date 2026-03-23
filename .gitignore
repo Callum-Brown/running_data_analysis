@@ -1,0 +1,24 @@
+.DS_Store
+
+# Node / React
+frontend/node_modules/
+frontend/dist/
+frontend/.env*
+
+# Python
+backend/.venv/
+backend/__pycache__/
+backend/*.pyc
+backend/.env
+
+# Build outputs / caches
+**/dist/
+**/.cache/
+.pytest_cache/
+**/__pycache__/
+
+# Misc
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
