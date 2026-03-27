@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import datetime as dt
 
-from sqlalchemy import DateTime, Float, BigInteger, Integer, String, UniqueConstraint
+from sqlalchemy import BigInteger, DateTime, Float, Integer, String, UniqueConstraint
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -27,6 +27,14 @@ class Activity(Base):
     elapsed_time_s: Mapped[int | None] = mapped_column(Integer, nullable=True)
     moving_time_s: Mapped[int | None] = mapped_column(Integer, nullable=True)
     total_elevation_gain_m: Mapped[float | None] = mapped_column(Float, nullable=True)
+
+    # Common extra fields we can use for richer charts.
+    average_speed_mps: Mapped[float | None] = mapped_column(Float, nullable=True)
+    max_speed_mps: Mapped[float | None] = mapped_column(Float, nullable=True)
+    average_heartrate_bpm: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    max_heartrate_bpm: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    calories: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    average_cadence_rpm: Mapped[float | None] = mapped_column(Float, nullable=True)
 
     raw: Mapped[dict] = mapped_column(JSONB, nullable=False, default=dict)
 

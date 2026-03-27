@@ -87,6 +87,12 @@ async def sync_activities(
                     "elapsed_time_s": a.get("elapsed_time"),
                     "moving_time_s": a.get("moving_time"),
                     "total_elevation_gain_m": a.get("total_elevation_gain"),
+                    "average_speed_mps": a.get("average_speed"),
+                    "max_speed_mps": a.get("max_speed"),
+                    "average_heartrate_bpm": a.get("average_heartrate"),
+                    "max_heartrate_bpm": a.get("max_heartrate"),
+                    "calories": a.get("calories"),
+                    "average_cadence_rpm": a.get("average_cadence"),
                     "raw": a,
                 }
             )
@@ -103,6 +109,12 @@ async def sync_activities(
                 "elapsed_time_s": stmt.excluded.elapsed_time_s,
                 "moving_time_s": stmt.excluded.moving_time_s,
                 "total_elevation_gain_m": stmt.excluded.total_elevation_gain_m,
+                "average_speed_mps": stmt.excluded.average_speed_mps,
+                "max_speed_mps": stmt.excluded.max_speed_mps,
+                "average_heartrate_bpm": stmt.excluded.average_heartrate_bpm,
+                "max_heartrate_bpm": stmt.excluded.max_heartrate_bpm,
+                "calories": stmt.excluded.calories,
+                "average_cadence_rpm": stmt.excluded.average_cadence_rpm,
                 "raw": stmt.excluded.raw,
             }
             stmt = stmt.on_conflict_do_update(index_elements=[Activity.strava_activity_id], set_=update_cols)
